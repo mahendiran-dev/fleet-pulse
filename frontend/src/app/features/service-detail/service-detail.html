@@ -1,0 +1,40 @@
+<section class="detail-page">
+  <header class="detail-header">
+    <a routerLink="/fleet">&larr; Back to fleet</a>
+    <h1>Service {{ serviceId() }}</h1>
+    <div class="range-selector" role="group" aria-label="Time range">
+      @for (mins of [5, 15, 60]; track mins) {
+        <button
+          mat-stroked-button
+          type="button"
+          [class.active-range]="selectedMinutes() === mins"
+          [attr.aria-pressed]="selectedMinutes() === mins"
+          (click)="setRange(mins === 5 ? 5 : mins === 15 ? 15 : 60)"
+        >
+          {{ mins }}m
+        </button>
+      }
+    </div>
+  </header>
+
+  @if (health().isStale) {
+    <div class="stale-banner" role="alert">
+      Data is stale (&gt; 10 s since last event). Chart points may be outdated.
+    </div>
+  }
+
+  @if (chartError(); as err) {
+    <app-error-panel title="Chart data failed to load" [message]="err" (retry)="reload()" />
+  } @else {
+    <div class="charts-grid" [class.is-stale]="health().isStale">
+      <app-service-chart title="p95 Latency" unit=" ms" stroke="#0ea5e9" [points]="p95Series()" />
+      <app-service-chart title="Error Rate" unit="%" stroke="#ef4444" [points]="errSeries()" />
+      <app-service-chart
+        title="Requests / sec"
+        unit=" rps"
+        stroke="#10b981"
+        [points]="rpsSeries()"
+      />
+    </div>
+  }
+</section>

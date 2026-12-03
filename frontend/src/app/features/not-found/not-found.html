@@ -1,0 +1,19 @@
+<main class="not-found-shell">
+  <section class="not-found-card" aria-labelledby="not-found-title">
+    <div class="status-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 8v4" stroke-linecap="round" />
+        <circle cx="12" cy="15.5" r="0.8" fill="currentColor" stroke="none" />
+      </svg>
+    </div>
+
+    <span class="status-code">404 · Not Found</span>
+    <h1 id="not-found-title">Page not found</h1>
+    <p class="description">
+      The URL <code>{{ requestedPath }}</code> could not be found or is no longer available.
+    </p>
+
+    <button mat-flat-button type="button" class="home-btn" (click)="goHome()">Go to Home</button>
+  </section>
+</main>

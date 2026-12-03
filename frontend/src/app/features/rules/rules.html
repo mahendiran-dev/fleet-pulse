@@ -1,0 +1,138 @@
+<div class="rules-layout">
+  <section class="rules-editor">
+    <h1>{{ editingId() ? 'Edit Alert Rule' : 'Create Alert Rule' }}</h1>
+
+    @if (restoredDraft()) {
+      <div class="draft-banner" role="status">
+        <span>Restored unsaved draft from previous session.</span>
+        <button mat-button type="button" (click)="discardRestoredDraft()">Discard draft</button>
+      </div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="saveRule()" class="rule-form">
+      <mat-form-field appearance="outline">
+        <mat-label>Rule name</mat-label>
+        <input matInput formControlName="name" />
+        @if (form.controls.name.hasError('required') || form.controls.name.hasError('pattern')) {
+          <mat-error>Rule name is required</mat-error>
+        } @else if (form.controls.name.hasError('minlength')) {
+          <mat-error>Rule name must be at least 2 characters</mat-error>
+        } @else if (form.controls.name.hasError('nameTaken')) {
+          <mat-error>This rule name is already taken</mat-error>
+        }
+      </mat-form-field>
+
+      <div formArrayName="conditions" class="conditions-list">
+        @for (cond of conditions.controls; track $index) {
+          <fieldset [formGroupName]="$index" class="condition-card">
+            <legend>Condition {{ $index + 1 }}</legend>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Metric</mat-label>
+              <mat-select formControlName="metric">
+                <mat-option value="p95">p95 Latency (ms)</mat-option>
+                <mat-option value="errRate">Error Rate (%)</mat-option>
+                <mat-option value="rps">Requests / sec</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Operator</mat-label>
+              <mat-select formControlName="operator">
+                <mat-option value=">">&gt;</mat-option>
+                <mat-option value=">=">&gt;=</mat-option>
+                <mat-option value="<">&lt;</mat-option>
+                <mat-option value="<=">&lt;=</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>{{ thresholdLabel(cond.controls.metric.value) }}</mat-label>
+              <input
+                matInput
+                type="number"
+                formControlName="threshold"
+                [attr.min]="cond.controls.metric.value === 'errRate' ? 0 : 1"
+                [attr.max]="cond.controls.metric.value === 'errRate' ? 100 : null"
+                [attr.step]="cond.controls.metric.value === 'errRate' ? 0.1 : 1"
+              />
+              @if (cond.controls.threshold.hasError('required')) {
+                <mat-error>Threshold is required</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Warning threshold (optional)</mat-label>
+              <input
+                matInput
+                type="number"
+                formControlName="warningThreshold"
+                [attr.step]="cond.controls.metric.value === 'errRate' ? 0.1 : 1"
+              />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Duration (s)</mat-label>
+              <input matInput type="number" formControlName="durationSec" min="1" />
+              @if (cond.controls.durationSec.hasError('required')) {
+                <mat-error>Duration is required</mat-error>
+              } @else if (cond.controls.durationSec.hasError('min')) {
+                <mat-error>Duration must be at least 1 s</mat-error>
+              }
+            </mat-form-field>
+
+            @if (cond.hasError('warningOrder')) {
+              <p class="field-err">{{ cond.getError('warningOrder') }}</p>
+            }
+            @if (cond.hasError('thresholdRange')) {
+              <p class="field-err">{{ cond.getError('thresholdRange') }}</p>
+            }
+
+            @if (conditions.length > 1) {
+              <button mat-button color="warn" type="button" (click)="removeCondition($index)">
+                Remove condition
+              </button>
+            }
+          </fieldset>
+        }
+      </div>
+
+      <div class="form-actions">
+        <button mat-stroked-button type="button" (click)="addCondition()">+ Add condition</button>
+        <button
+          mat-flat-button
+          color="primary"
+          type="submit"
+          [disabled]="form.invalid || form.pending"
+        >
+          {{ editingId() ? 'Update rule' : 'Create rule' }}
+        </button>
+        @if (editingId()) {
+          <button mat-button type="button" (click)="resetForm()">Cancel edit</button>
+        }
+      </div>
+
+      @if (saveError(); as err) {
+        <p class="field-err" role="alert">{{ err }}</p>
+      }
+    </form>
+  </section>
+
+  <section class="rules-list">
+    <h2>Existing Rules ({{ rules().length }})</h2>
+    @for (rule of rules(); track rule.id) {
+      <article class="rule-item">
+        <div>
+          <strong>{{ rule.name }}</strong>
+          <div class="meta">{{ rule.conditions.length }} condition(s)</div>
+        </div>
+        <div class="item-actions">
+          <button mat-button type="button" (click)="editRule(rule)">Edit</button>
+          <button mat-button color="warn" type="button" (click)="deleteRule(rule.id)">
+            Delete
+          </button>
+        </div>
+      </article>
+    }
+  </section>
+</div>

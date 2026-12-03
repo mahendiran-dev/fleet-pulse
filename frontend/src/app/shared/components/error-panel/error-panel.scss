@@ -1,0 +1,17 @@
+.error-panel {
+  padding: 1rem;
+  border: 1px solid var(--fp-danger-border);
+  border-radius: 8px;
+  background: var(--fp-danger-bg);
+  color: var(--fp-danger-text);
+}
+
+h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+p {
+  margin: 0 0 0.75rem;
+  opacity: 0.85;
+}

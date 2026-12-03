@@ -1,0 +1,13 @@
+<span
+  class="connection-badge"
+  [class]="badgeClass()"
+  role="status"
+  aria-live="polite"
+  [title]="'Last event: ' + (health().lastEventAt | relativeSeconds: now())"
+>
+  <span class="dot" aria-hidden="true"></span>
+  <span>{{ label() }}</span>
+  @if (circuitState() !== 'closed') {
+    <span class="circuit-tag">Failover (:4001)</span>
+  }
+</span>

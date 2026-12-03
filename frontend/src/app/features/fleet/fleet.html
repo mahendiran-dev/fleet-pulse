@@ -1,0 +1,272 @@
+<div class="fleet-layout">
+  <section class="fleet-main">
+    @if (accessWarning(); as warning) {
+      <div class="access-warning-banner" role="alert">
+        <span>{{ warning }}</span>
+        <button mat-button type="button" (click)="dismissAccessWarning()">Dismiss</button>
+      </div>
+    }
+
+    @if (store.cachedSnapshotAt(); as cachedAt) {
+      <div class="stale-banner" role="alert">
+        Offline cached snapshot in use (saved {{ cachedAt | relativeSeconds }}). Live updates will
+        resume when online.
+      </div>
+    } @else if (health().isStale) {
+      <div class="stale-banner" role="alert">
+        Data is stale (&gt; 10 s since last event). Displayed metrics may be outdated.
+      </div>
+    }
+
+    <header class="fleet-overview">
+      <div class="overview-copy">
+        <h1>Fleet Telemetry</h1>
+        <p>Live service latency, error rate, throughput, and health across your fleet.</p>
+      </div>
+
+      @if (statusSummary(); as summary) {
+        <div class="kpi-strip" role="group" aria-label="Fleet status summary">
+          <button
+            type="button"
+            class="kpi-chip"
+            [class.active]="queryState().status === 'all'"
+            (click)="onStatusChange('all')"
+          >
+            <span class="kpi-label">Total</span>
+            <strong class="kpi-value">{{ summary.total | number }}</strong>
+          </button>
+          <button
+            type="button"
+            class="kpi-chip kpi-healthy"
+            [class.active]="queryState().status === 'healthy'"
+            (click)="onStatusChange('healthy')"
+          >
+            <span class="kpi-label">Healthy</span>
+            <strong class="kpi-value">{{ summary.healthy | number }}</strong>
+          </button>
+          <button
+            type="button"
+            class="kpi-chip kpi-degraded"
+            [class.active]="queryState().status === 'degraded'"
+            (click)="onStatusChange('degraded')"
+          >
+            <span class="kpi-label">Degraded</span>
+            <strong class="kpi-value">{{ summary.degraded | number }}</strong>
+          </button>
+          <button
+            type="button"
+            class="kpi-chip kpi-down"
+            [class.active]="queryState().status === 'down'"
+            (click)="onStatusChange('down')"
+          >
+            <span class="kpi-label">Down</span>
+            <strong class="kpi-value">{{ summary.down | number }}</strong>
+          </button>
+        </div>
+      }
+    </header>
+
+    <div class="controls-bar">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search services or team</mat-label>
+        <input
+          matInput
+          [value]="queryState().search"
+          (input)="onSearchInput($event)"
+          placeholder="e.g. payments or svc-0412"
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Status</mat-label>
+        <mat-select [value]="queryState().status" (selectionChange)="onStatusChange($event.value)">
+          <mat-option value="all">All</mat-option>
+          <mat-option value="healthy">Healthy</mat-option>
+          <mat-option value="degraded">Degraded</mat-option>
+          <mat-option value="down">Down</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <span class="row-count">
+        {{ filteredRows().length }} / {{ store.rows().length }} services · DOM &lt;tr&gt;:
+        {{ domRowCount() }}
+      </span>
+    </div>
+
+    @if (store.error(); as loadError) {
+      <app-error-panel title="Fleet data unavailable" [message]="loadError" (retry)="retryLoad()" />
+    } @else {
+      <div class="table-shell" [class.is-stale]="health().isStale">
+        <table class="fleet-header-table" aria-label="Live fleet metrics">
+          <thead>
+            <tr>
+              <th [attr.aria-sort]="ariaSort('name')">
+                <button type="button" class="sort-btn" (click)="toggleSort('name')">
+                  <span>Service</span>
+                  <span
+                    class="sort-icon"
+                    [class.active]="queryState().sort === 'name'"
+                    aria-hidden="true"
+                  >
+                    @if (queryState().sort === 'name') {
+                      {{ queryState().dir === 'asc' ? '▲' : '▼' }}
+                    } @else {
+                      ⇅
+                    }
+                  </span>
+                </button>
+              </th>
+              <th>Team</th>
+              <th [attr.aria-sort]="ariaSort('p95')">
+                <button type="button" class="sort-btn" (click)="toggleSort('p95')">
+                  <span>p95 (ms)</span>
+                  <span
+                    class="sort-icon"
+                    [class.active]="queryState().sort === 'p95'"
+                    aria-hidden="true"
+                  >
+                    @if (queryState().sort === 'p95') {
+                      {{ queryState().dir === 'asc' ? '▲' : '▼' }}
+                    } @else {
+                      ⇅
+                    }
+                  </span>
+                </button>
+              </th>
+              <th [attr.aria-sort]="ariaSort('errRate')">
+                <button type="button" class="sort-btn" (click)="toggleSort('errRate')">
+                  <span>Error %</span>
+                  <span
+                    class="sort-icon"
+                    [class.active]="queryState().sort === 'errRate'"
+                    aria-hidden="true"
+                  >
+                    @if (queryState().sort === 'errRate') {
+                      {{ queryState().dir === 'asc' ? '▲' : '▼' }}
+                    } @else {
+                      ⇅
+                    }
+                  </span>
+                </button>
+              </th>
+              <th [attr.aria-sort]="ariaSort('rps')">
+                <button type="button" class="sort-btn" (click)="toggleSort('rps')">
+                  <span>RPS</span>
+                  <span
+                    class="sort-icon"
+                    [class.active]="queryState().sort === 'rps'"
+                    aria-hidden="true"
+                  >
+                    @if (queryState().sort === 'rps') {
+                      {{ queryState().dir === 'asc' ? '▲' : '▼' }}
+                    } @else {
+                      ⇅
+                    }
+                  </span>
+                </button>
+              </th>
+              <th [attr.aria-sort]="ariaSort('status')">
+                <button type="button" class="sort-btn" (click)="toggleSort('status')">
+                  <span>Status</span>
+                  <span
+                    class="sort-icon"
+                    [class.active]="queryState().sort === 'status'"
+                    aria-hidden="true"
+                  >
+                    @if (queryState().sort === 'status') {
+                      {{ queryState().dir === 'asc' ? '▲' : '▼' }}
+                    } @else {
+                      ⇅
+                    }
+                  </span>
+                </button>
+              </th>
+            </tr>
+          </thead>
+        </table>
+
+        @if (store.loading() && store.rows().length === 0) {
+          <div class="empty-state" role="status" aria-live="polite">
+            <p class="empty-title">Loading fleet telemetry...</p>
+          </div>
+        } @else if (filteredRows().length === 0) {
+          <div class="empty-state" role="status" aria-live="polite">
+            <div class="empty-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                width="36"
+                height="36"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5M8.5 11h5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <p class="empty-title">No services match your filter</p>
+            <p class="empty-copy">
+              @if (queryState().search.trim()) {
+                No results for "{{ queryState().search.trim() }}"
+                @if (queryState().status !== 'all') {
+                  in status {{ queryState().status }}
+                }
+                .
+              } @else {
+                No services are currently in status "{{ queryState().status }}".
+              }
+            </p>
+            @if (queryState().search.trim() || queryState().status !== 'all') {
+              <button mat-stroked-button type="button" (click)="clearFilters()">
+                Clear search &amp; filters
+              </button>
+            }
+          </div>
+        } @else {
+          <cdk-virtual-scroll-viewport itemSize="44" class="viewport">
+            <table class="fleet-body-table">
+              <tbody #fleetBody>
+                <tr *cdkVirtualFor="let row of filteredRows(); trackBy: trackById" tabindex="0">
+                  <td>
+                    <a [routerLink]="['/services', row.id]">{{ row.name }}</a>
+                    <span class="svc-id">{{ row.id }}</span>
+                  </td>
+                  <td>{{ row.team }}</td>
+                  <td>{{ row.p95 }}</td>
+                  <td>{{ row.errRate | number: '1.1-2' }}%</td>
+                  <td>{{ row.rps }}</td>
+                  <td [appFlashOnChange]="row.statusChangedAt">
+                    <span class="status-pill" [class]="'status-' + row.status">{{
+                      row.status
+                    }}</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </cdk-virtual-scroll-viewport>
+        }
+      </div>
+    }
+  </section>
+
+  <aside class="fleet-sidebar">
+    <app-incident-panel />
+    <section class="debug-counters" aria-label="Stream integrity counters">
+      <h3>Stream Integrity</h3>
+      <dl>
+        <dt>Duplicates dropped</dt>
+        <dd>{{ counters().duplicatesDropped }}</dd>
+        <dt>Reordered applied</dt>
+        <dd>{{ counters().reorderedApplied }}</dd>
+        <dt>Gaps detected</dt>
+        <dd>{{ counters().gapsDetected }}</dd>
+        <dt>Replays succeeded</dt>
+        <dd>{{ counters().replaysSucceeded }}</dd>
+        <dt>Malformed frames</dt>
+        <dd>{{ counters().malformedEvents }}</dd>
+        <dt>DOM &lt;tr&gt; elements</dt>
+        <dd>{{ domRowCount() }}</dd>
+      </dl>
+    </section>
+  </aside>
+</div>

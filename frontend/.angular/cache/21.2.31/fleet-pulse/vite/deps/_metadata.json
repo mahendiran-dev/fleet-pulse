@@ -1,0 +1,211 @@
+{
+  "hash": "6cb5de38",
+  "configHash": "20db2833",
+  "lockfileHash": "7f46f473",
+  "browserHash": "4086e602",
+  "optimized": {
+    "@angular/cdk/bidi": {
+      "src": "../../../../../../node_modules/@angular/cdk/fesm2022/bidi.mjs",
+      "file": "@angular_cdk_bidi.js",
+      "fileHash": "5237f62a",
+      "needsInterop": false
+    },
+    "@angular/cdk/scrolling": {
+      "src": "../../../../../../node_modules/@angular/cdk/fesm2022/scrolling.mjs",
+      "file": "@angular_cdk_scrolling.js",
+      "fileHash": "40cc31b9",
+      "needsInterop": false
+    },
+    "@angular/cdk/text-field": {
+      "src": "../../../../../../node_modules/@angular/cdk/fesm2022/text-field.mjs",
+      "file": "@angular_cdk_text-field.js",
+      "fileHash": "4d2fabe0",
+      "needsInterop": false
+    },
+    "@angular/common": {
+      "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
+      "file": "@angular_common.js",
+      "fileHash": "d43fab21",
+      "needsInterop": false
+    },
+    "@angular/common/http": {
+      "src": "../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
+      "file": "@angular_common_http.js",
+      "fileHash": "7765492c",
+      "needsInterop": false
+    },
+    "@angular/core": {
+      "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "59915785",
+      "needsInterop": false
+    },
+    "@angular/core/rxjs-interop": {
+      "src": "../../../../../../node_modules/@angular/core/fesm2022/rxjs-interop.mjs",
+      "file": "@angular_core_rxjs-interop.js",
+      "fileHash": "23c49452",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "ec1bcf84",
+      "needsInterop": false
+    },
+    "@angular/material/button": {
+      "src": "../../../../../../node_modules/@angular/material/fesm2022/button.mjs",
+      "file": "@angular_material_button.js",
+      "fileHash": "096c7e00",
+      "needsInterop": false
+    },
+    "@angular/material/checkbox": {
+      "src": "../../../../../../node_modules/@angular/material/fesm2022/checkbox.mjs",
+      "file": "@angular_material_checkbox.js",
+      "fileHash": "ea9bb018",
+      "needsInterop": false
+    },
+    "@angular/material/form-field": {
+      "src": "../../../../../../node_modules/@angular/material/fesm2022/form-field.mjs",
+      "file": "@angular_material_form-field.js",
+      "fileHash": "32c2edb6",
+      "needsInterop": false
+    },
+    "@angular/material/input": {
+      "src": "../../../../../../node_modules/@angular/material/fesm2022/input.mjs",
+      "file": "@angular_material_input.js",
+      "fileHash": "6e4ded6d",
+      "needsInterop": false
+    },
+    "@angular/material/select": {
+      "src": "../../../../../../node_modules/@angular/material/fesm2022/select.mjs",
+      "file": "@angular_material_select.js",
+      "fileHash": "f1452a56",
+      "needsInterop": false
+    },
+    "@angular/material/snack-bar": {
+      "src": "../../../../../../node_modules/@angular/material/fesm2022/snack-bar.mjs",
+      "file": "@angular_material_snack-bar.js",
+      "fileHash": "1555782c",
+      "needsInterop": false
+    },
+    "@angular/material/toolbar": {
+      "src": "../../../../../../node_modules/@angular/material/fesm2022/toolbar.mjs",
+      "file": "@angular_material_toolbar.js",
+      "fileHash": "33a34c51",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "a9a128ab",
+      "needsInterop": false
+    },
+    "@angular/router": {
+      "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
+      "file": "@angular_router.js",
+      "fileHash": "94e6f7cd",
+      "needsInterop": false
+    },
+    "rxjs": {
+      "src": "../../../../../../node_modules/rxjs/dist/esm5/index.js",
+      "file": "rxjs.js",
+      "fileHash": "3d6818c0",
+      "needsInterop": false
+    },
+    "@angular/material/dialog": {
+      "src": "../../../../../../node_modules/@angular/material/fesm2022/dialog.mjs",
+      "file": "@angular_material_dialog.js",
+      "fileHash": "b879f4c6",
+      "needsInterop": false
+    },
+    "@angular/material/divider": {
+      "src": "../../../../../../node_modules/@angular/material/fesm2022/divider.mjs",
+      "file": "@angular_material_divider.js",
+      "fileHash": "3e7b5d22",
+      "needsInterop": false
+    },
+    "@angular/material/menu": {
+      "src": "../../../../../../node_modules/@angular/material/fesm2022/menu.mjs",
+      "file": "@angular_material_menu.js",
+      "fileHash": "41aa125b",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-LWNNYC7Q": {
+      "file": "chunk-LWNNYC7Q.js"
+    },
+    "chunk-NQPILJHU": {
+      "file": "chunk-NQPILJHU.js"
+    },
+    "chunk-LKQ37LSC": {
+      "file": "chunk-LKQ37LSC.js"
+    },
+    "chunk-4XU4UNPE": {
+      "file": "chunk-4XU4UNPE.js"
+    },
+    "chunk-TBOUQF5O": {
+      "file": "chunk-TBOUQF5O.js"
+    },
+    "chunk-LAJT3GOH": {
+      "file": "chunk-LAJT3GOH.js"
+    },
+    "chunk-XZVENBTP": {
+      "file": "chunk-XZVENBTP.js"
+    },
+    "chunk-SU3R63WI": {
+      "file": "chunk-SU3R63WI.js"
+    },
+    "chunk-T4T7JB3M": {
+      "file": "chunk-T4T7JB3M.js"
+    },
+    "chunk-R662XIY5": {
+      "file": "chunk-R662XIY5.js"
+    },
+    "chunk-ITJ7OL2D": {
+      "file": "chunk-ITJ7OL2D.js"
+    },
+    "chunk-GWBU7KI5": {
+      "file": "chunk-GWBU7KI5.js"
+    },
+    "chunk-GUGIMSVJ": {
+      "file": "chunk-GUGIMSVJ.js"
+    },
+    "chunk-AIEYJCOW": {
+      "file": "chunk-AIEYJCOW.js"
+    },
+    "chunk-FXASQSUF": {
+      "file": "chunk-FXASQSUF.js"
+    },
+    "chunk-4YVCFXBT": {
+      "file": "chunk-4YVCFXBT.js"
+    },
+    "chunk-PM7VX43D": {
+      "file": "chunk-PM7VX43D.js"
+    },
+    "chunk-5ZST3CA4": {
+      "file": "chunk-5ZST3CA4.js"
+    },
+    "chunk-HH7SI7WJ": {
+      "file": "chunk-HH7SI7WJ.js"
+    },
+    "chunk-U5OXEBQS": {
+      "file": "chunk-U5OXEBQS.js"
+    },
+    "chunk-Z6I2IILP": {
+      "file": "chunk-Z6I2IILP.js"
+    },
+    "chunk-EAG4ZQT5": {
+      "file": "chunk-EAG4ZQT5.js"
+    },
+    "chunk-Y5B6WTNP": {
+      "file": "chunk-Y5B6WTNP.js"
+    },
+    "chunk-DLBVI6GT": {
+      "file": "chunk-DLBVI6GT.js"
+    },
+    "chunk-GUMF56IT": {
+      "file": "chunk-GUMF56IT.js"
+    }
+  }
+}

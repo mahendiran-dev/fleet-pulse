@@ -1,0 +1,21 @@
+<aside class="incident-panel" aria-label="Live incidents">
+  <header class="panel-header">
+    <h2>Incidents ({{ incidents().length }})</h2>
+    @if (auth.isOperator() && incidents().length > 0) {
+      <button mat-button type="button" (click)="store.clearIncidents()">Clear</button>
+    }
+  </header>
+
+  @if (incidents().length === 0) {
+    <p class="empty">No active incidents.</p>
+  } @else {
+    <ul class="incident-list">
+      @for (item of incidents(); track item.id) {
+        <li>
+          <strong>{{ item.ruleName }}</strong> — {{ item.serviceName }}
+          <div class="meta">{{ item.summary }} · {{ item.firedAt | date: 'HH:mm:ss' }}</div>
+        </li>
+      }
+    </ul>
+  }
+</aside>

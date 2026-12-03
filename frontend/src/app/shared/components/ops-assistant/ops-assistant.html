@@ -1,0 +1,94 @@
+@if (!isOpen()) {
+  <button
+    type="button"
+    class="ai-fab"
+    aria-label="Open Ask Ops AI assistant"
+    title="Ask Ops AI"
+    (click)="toggle()"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.9"
+      aria-hidden="true"
+    >
+      <path
+        d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"
+        stroke-linejoin="round"
+      />
+      <path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z" />
+    </svg>
+  </button>
+} @else {
+  <section class="assistant-panel" aria-label="Ask Ops Assistant">
+    <header class="assistant-header">
+      <div class="header-title">
+        <span class="header-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <h2>Ask Ops</h2>
+      </div>
+
+      <div class="header-actions">
+        @if (streaming()) {
+          <span class="streaming-pill" role="status" aria-live="polite">Replying...</span>
+        }
+        <button
+          mat-icon-button
+          type="button"
+          class="close-panel-btn"
+          aria-label="Close Ask Ops"
+          (click)="close()"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="assistant-messages">
+      @if (messages().length === 0) {
+        <p class="empty">Ask about elevated p95 latency, failing services, or transport state.</p>
+      } @else {
+        @for (msg of messages(); track msg.id) {
+          <article class="msg" [class.user-msg]="msg.role === 'user'" [class.err-msg]="msg.error">
+            <div class="msg-role">{{ msg.role === 'user' ? 'You' : 'Ops Assistant' }}</div>
+            @if (msg.role === 'assistant') {
+              <div class="msg-body" [innerHTML]="formatMarkdown(msg.text || '...')"></div>
+            } @else {
+              <div class="msg-body">{{ msg.text }}</div>
+            }
+          </article>
+        }
+      }
+    </div>
+
+    <form (ngSubmit)="ask()" class="assistant-form">
+      <mat-form-field appearance="outline" class="prompt-field">
+        <mat-label>Ask Ops</mat-label>
+        <input
+          matInput
+          name="question"
+          [(ngModel)]="question"
+          placeholder="Why is checkout-api degraded?"
+          [disabled]="streaming()"
+        />
+      </mat-form-field>
+
+      @if (streaming()) {
+        <button mat-stroked-button color="warn" type="button" (click)="stop()">Stop</button>
+      } @else {
+        <button mat-flat-button color="primary" type="submit" [disabled]="!question.trim()">
+          Ask
+        </button>
+      }
+    </form>
+  </section>
+}

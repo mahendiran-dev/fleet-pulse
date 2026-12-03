@@ -1,0 +1,5 @@
+<section class="error-panel" role="alert">
+  <h3>{{ title() }}</h3>
+  <p>{{ message() }}</p>
+  <button mat-stroked-button color="warn" type="button" (click)="retry.emit()">Retry</button>
+</section>

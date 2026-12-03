@@ -1,0 +1,155 @@
+<mat-toolbar class="top-toolbar">
+  <a class="brand" routerLink="/fleet">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+        <path d="M3 12h4l3-7 4 14 3-7h4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </span>
+    <span>Fleet Pulse</span>
+  </a>
+
+  <nav class="nav-links" aria-label="Main navigation">
+    <a class="nav-item" routerLink="/fleet" routerLinkActive="active-link">Fleet</a>
+    @if (auth.isOperator()) {
+      <a class="nav-item" routerLink="/rules" routerLinkActive="active-link">Alert Rules</a>
+    }
+    <a class="nav-item" routerLink="/settings" routerLinkActive="active-link">Settings</a>
+  </nav>
+
+  <span class="spacer"></span>
+
+  @if (auth.user(); as user) {
+    <button
+      mat-icon-button
+      type="button"
+      class="profile-trigger"
+      [matMenuTriggerFor]="profileMenu"
+      aria-label="My profile"
+      title="My profile"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M5 20a7 7 0 0 1 14 0" stroke-linecap="round" />
+      </svg>
+    </button>
+
+    <mat-menu #profileMenu="matMenu" class="fp-profile-menu" xPosition="before">
+      <div
+        class="profile-card"
+        role="group"
+        aria-label="Profile details"
+        (click)="$event.stopPropagation()"
+        (keydown)="$event.stopPropagation()"
+      >
+        <div class="profile-head">
+          <span class="profile-avatar" aria-hidden="true">{{ user.email[0].toUpperCase() }}</span>
+          <div>
+            <div class="profile-title">My Profile</div>
+            <div class="profile-role-pill">{{ user.role }}</div>
+          </div>
+        </div>
+
+        <div class="profile-rows">
+          <div class="profile-row">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3 7l9 6 9-6" stroke-linecap="round" />
+            </svg>
+            <div>
+              <span class="row-label">Account</span>
+              <span class="row-value">{{ user.email }}</span>
+            </div>
+          </div>
+
+          <div class="profile-row">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3Z" />
+            </svg>
+            <div>
+              <span class="row-label">Role</span>
+              <span class="row-value">{{
+                user.role === 'operator' ? 'Operator (Full access)' : 'Viewer (Read-only)'
+              }}</span>
+            </div>
+          </div>
+
+          <div class="profile-row">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path d="M3 12h4l3-7 4 14 3-7h4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div>
+              <span class="row-label">Live Socket</span>
+              <span class="row-value socket-value">
+                <span class="socket-dot" [class.online]="streamLive()" aria-hidden="true"></span>
+                <span>{{ streamStatusLabel() }}</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="profile-row">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+                stroke-linecap="round"
+              />
+            </svg>
+            <div>
+              <span class="row-label">Theme</span>
+              <app-theme-dock />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <mat-divider />
+
+      <button mat-menu-item type="button" class="profile-logout-item" (click)="onLogout()">
+        <span class="logout-item-row">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke-linecap="round" />
+            <path d="M16 17l5-5-5-5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M21 12H9" stroke-linecap="round" />
+          </svg>
+          <span>Logout</span>
+        </span>
+      </button>
+    </mat-menu>
+  }
+</mat-toolbar>
+
+<main class="shell-content">
+  <router-outlet />
+</main>
+
+<app-ops-assistant />

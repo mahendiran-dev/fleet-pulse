@@ -1,0 +1,41 @@
+.detail-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  h1 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+}
+
+.range-selector {
+  margin-left: auto;
+  display: flex;
+  gap: 0.4rem;
+
+  button.active-range {
+    border-color: var(--fp-accent);
+    color: var(--fp-accent);
+  }
+}
+
+.stale-banner {
+  padding: 0.65rem 1rem;
+  margin-bottom: 0.75rem;
+  border-radius: 6px;
+  color: var(--fp-warn-text);
+  background: var(--fp-warn-bg);
+  border: 1px solid var(--fp-warn-border);
+}
+
+.charts-grid {
+  display: grid;
+  gap: 1rem;
+
+  &.is-stale {
+    opacity: 0.72;
+  }
+}

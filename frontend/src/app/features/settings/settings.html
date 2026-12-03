@@ -1,0 +1,62 @@
+<section class="settings-page">
+  <h1>Console Settings</h1>
+  <form #settingsForm="ngForm" (ngSubmit)="save(settingsForm.valid ?? false)" class="settings-form">
+    <mat-form-field appearance="outline">
+      <mat-label>On-call Handle</mat-label>
+      <input
+        matInput
+        name="displayName"
+        #displayNameCtrl="ngModel"
+        required
+        minlength="2"
+        pattern=".*\S.*"
+        [(ngModel)]="model.displayName"
+      />
+      @if (displayNameCtrl.hasError('required') || displayNameCtrl.hasError('pattern')) {
+        <mat-error>On-call handle is required</mat-error>
+      } @else if (displayNameCtrl.hasError('minlength')) {
+        <mat-error>On-call handle must be at least 2 characters</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Stale warning threshold (seconds)</mat-label>
+      <input
+        matInput
+        type="number"
+        name="staleBannerSeconds"
+        #staleCtrl="ngModel"
+        required
+        min="5"
+        max="120"
+        [(ngModel)]="model.staleBannerSeconds"
+      />
+      @if (staleCtrl.hasError('required')) {
+        <mat-error>Stale warning threshold is required</mat-error>
+      } @else if (staleCtrl.hasError('min')) {
+        <mat-error>Threshold must be at least 5 seconds</mat-error>
+      } @else if (staleCtrl.hasError('max')) {
+        <mat-error>Threshold cannot exceed 120 seconds</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Color theme</mat-label>
+      <mat-select name="theme" [(ngModel)]="model.theme">
+        <mat-option value="system">System default</mat-option>
+        <mat-option value="light">Light</mat-option>
+        <mat-option value="dark">Dark</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-checkbox name="soundAlerts" [(ngModel)]="model.soundAlerts">
+      Enable audio cue for critical incidents
+    </mat-checkbox>
+
+    <div class="actions">
+      <button mat-flat-button color="primary" type="submit" [disabled]="settingsForm.invalid">
+        Save preferences
+      </button>
+    </div>
+  </form>
+</section>

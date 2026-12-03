@@ -1,0 +1,66 @@
+.rules-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.draft-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  background: var(--fp-accent-soft);
+  border: 1px solid var(--fp-accent-border);
+}
+
+.rule-form,
+.conditions-list,
+.rules-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.condition-card {
+  border: 1px solid var(--fp-border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.field-err {
+  color: var(--fp-danger-text);
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.rule-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  border: 1px solid var(--fp-border);
+  border-radius: 8px;
+}
+
+.meta {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+@media (max-width: 960px) {
+  .rules-layout {
+    grid-template-columns: 1fr;
+  }
+}

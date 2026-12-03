@@ -1,0 +1,14 @@
+<article class="chart-card">
+  <header class="chart-header">
+    <h3>{{ title() }}</h3>
+    <span class="latest">{{ latestLabel() }} ({{ points().length }} pts)</span>
+  </header>
+  <svg viewBox="0 0 600 160" class="chart-svg" role="img" [attr.aria-label]="title()">
+    <polyline
+      fill="none"
+      [attr.stroke]="stroke()"
+      stroke-width="2"
+      [attr.points]="polylinePoints()"
+    />
+  </svg>
+</article>

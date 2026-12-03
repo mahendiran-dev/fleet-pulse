@@ -1,0 +1,40 @@
+.connection-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border: 1px solid currentColor;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.state-live {
+  color: var(--fp-ok-text);
+}
+
+.state-polling {
+  color: var(--fp-degraded-text);
+}
+
+.state-warn {
+  color: var(--fp-warn-text);
+}
+
+.state-offline {
+  color: var(--fp-danger-text);
+}
+
+.circuit-tag {
+  padding-left: 0.45rem;
+  border-left: 1px solid currentColor;
+  font-size: 0.72rem;
+  opacity: 0.9;
+}
